@@ -8,13 +8,13 @@ import MainLayout from './layouts/MainLayout';
 import AuthLayout from './layouts/AuthLayout';
 
 // Pages
-import Login from './pages/auth/Login';
-import Register from './pages/auth/Register';
+import AuthPage from './pages/AuthPage';
 import Dashboard from './pages/Dashboard';
-import Projects from './pages/Projects';
-import Tasks from './pages/Tasks';
-import Profile from './pages/Profile';
-import NotFound from './pages/NotFound';
+import ProjectBoards from './pages/ProjectBoards';
+import TaskManagement from './pages/TaskManagement';
+import SettingsProfile from './pages/SettingsProfile';
+import NotFoundPage from './pages/NotFoundPage';
+
 
 const App = () => {
   const { loading } = useAuth();
@@ -28,21 +28,21 @@ const App = () => {
       <Routes>
         {/* Auth Routes */}
         <Route element={<AuthLayout />}>
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
+          <Route path="/login" element={<AuthPage />} />
+          <Route path="/register" element={<AuthPage />} />
         </Route>
 
         {/* Protected Routes */}
         <Route element={<ProtectedRoute><MainLayout /></ProtectedRoute>}>
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/projects/:projectId/tasks" element={<Tasks />} />
-          <Route path="/profile" element={<Profile />} />
+          <Route path="/projects" element={<ProjectBoards />} />
+          <Route path="/projects/:projectId/tasks" element={<TaskManagement />} />
+          <Route path="/profile" element={<SettingsProfile />} />
         </Route>
 
         {/* 404 Route */}
-        <Route path="*" element={<NotFound />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Router>
   );
